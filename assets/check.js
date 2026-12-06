@@ -17,7 +17,7 @@
   if(last) ids.forEach(key=>{fields[key].value=last[key];});
   const report=document.getElementById('scorecard');
   const title=document.getElementById('score-title');
-  let lastReport='';
+  let lastReport='',lastData={};
   function showReport() {
     const scores=stages.map(stage=>Number(form.elements.namedItem(stage.key).value));
     const total=scores.reduce((sum,v)=>sum+v,0);
@@ -47,8 +47,8 @@
     document.getElementById('score-model').textContent=model;
     document.getElementById('score-assumptions').textContent=assumptions;
     const body=['Hello Kaizen,','I would like to arrange a free 10-minute lead leak review.','Business name: ','A suitable time: ','My process score is '+total+'/8. '+headline,...lines,model,assumptions].join('\n\n');
-    lastReport=body;document.getElementById('share-check').href='mailto:hello@kaizenio.co.uk?subject='+encodeURIComponent('My Kaizen lead leak check')+'&body='+encodeURIComponent(body);
-    form.hidden=true; report.hidden=false; title.focus({preventScroll:true});report.scrollIntoView({block:'start'});
+    lastReport=body;lastData={score:total,max:8,headline,model,stages:lines};document.getElementById('share-check').href='mailto:hello@kaizenio.co.uk?subject='+encodeURIComponent('My Kaizen lead leak check')+'&body='+encodeURIComponent(body);
+    window.kaizenTrack&&kaizenTrack('lead_check_completed',{score:total});form.hidden=true; report.hidden=false; title.focus({preventScroll:true});report.scrollIntoView({block:'start'});
   }
   for(const key of ['count','value']) fields[key].addEventListener('input',()=>{fields.count.setCustomValidity('');fields.value.setCustomValidity('');});
   form.addEventListener('submit',ev=>{
@@ -67,5 +67,18 @@
     const first=form.querySelector('input:checked')||form.querySelector('input');
     first.focus({preventScroll:true});
     document.getElementById('check').scrollIntoView({block:'start'});
+  });
+  const cap=document.getElementById('score-capture');
+  if(cap) cap.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const err=document.getElementById('capture-error'),st=document.getElementById('capture-status'),btn=cap.querySelector('button[type=submit]');
+    const name=cap.name.value.trim(),email=cap.email.value.trim();
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!cap.consent.checked){err.textContent='Enter your name and a valid email, then tick the box.';err.hidden=false;return;}
+    err.hidden=true;btn.disabled=true;st.textContent='Sending…';
+    const r=window.KaizenLeads?await window.KaizenLeads.save({source:'lead_check',name,business:cap.business.value.trim(),email,consent:true,details:lastData}):{ok:false};
+    btn.disabled=false;
+    window.kaizenTrack&&kaizenTrack(r.ok?'lead_submitted':'lead_save_failed',{source:'lead_check',score:lastData.score});
+    if(r.ok){setTimeout(()=>{location.href='thanks.html?from=lead-check';},300);cap.querySelectorAll('label,.capture-fields,button').forEach(x=>x.hidden=true);st.textContent='Thanks, Kaizen has your scorecard and will email you.';}
+    else st.textContent='That did not send. Please use "Email my scorecard to Kaizen" below instead.';
   });
 })();

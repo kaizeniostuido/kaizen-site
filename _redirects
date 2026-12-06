@@ -1,0 +1,6 @@
+# Keep project files out of the public site (works on Cloudflare Pages and Netlify).
+/supabase/*     /404.html  404
+/README.md      /404.html  404
+/netlify.toml   /404.html  404
+/_headers       /404.html  404
+/_redirects     /404.html  404

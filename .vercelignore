@@ -1,0 +1,6 @@
+# Project files that should not be published on the website
+supabase
+README.md
+netlify.toml
+_headers
+_redirects

@@ -101,24 +101,9 @@
   const exchange = document.getElementById('follow-up-example');
   const replay = document.getElementById('replay-exchange');
   let exchangePlayed = false;
-  let exchangeGen = 0;
 
-  function motionOk() {
-    return Boolean(motionPreference?.matches && supportsAnimation);
-  }
-  function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-  function clearTyping() {
-    exchange?.querySelectorAll('.m-typing').forEach(node => node.remove());
-  }
-  function setBubblesVisible(visible) {
-    exchange?.querySelectorAll('.message, .handoff').forEach(item => {
-      item.style.visibility = visible ? '' : 'hidden';
-    });
-  }
   function animateFeedback(element, start, end, duration, delay = 0) {
-    if (!motionOk()) return;
+    if (!motionPreference?.matches || !supportsAnimation) return;
     for (const previous of element.getAnimations()) {
       if (previous.id === 'kaizen-feedback') previous.cancel();
     }
@@ -127,54 +112,23 @@
     });
     animation.id = 'kaizen-feedback';
   }
-  async function playExchange() {
-    if (!exchange) return;
+  function playExchange() {
+    if (!exchange || !motionPreference?.matches || !supportsAnimation) return;
     exchangePlayed = true;
-    const items = [...exchange.querySelectorAll('.message, .handoff')];
-    if (!motionOk()) {
-      exchangeGen += 1;
-      clearTyping();
-      setBubblesVisible(true);
-      return;
-    }
-    const gen = ++exchangeGen;
-    clearTyping();
-    setBubblesVisible(false);
-    for (let index = 0; index < items.length; index += 1) {
-      if (gen !== exchangeGen) return;
-      const item = items[index];
-      // Typing dots only before chat bubbles, not the sales handover.
-      if (!item.classList.contains('handoff')) {
-        const typer = document.createElement('div');
-        typer.className = 'm-typing' + (item.classList.contains('incoming') ? ' incoming' : '');
-        typer.setAttribute('aria-hidden', 'true');
-        typer.innerHTML = '<i></i><i></i><i></i>';
-        item.before(typer);
-        await wait(680);
-        typer.remove();
-        if (gen !== exchangeGen) return;
-      }
-      item.style.visibility = '';
-      const shift = item.classList.contains('incoming') ? 10 : item.classList.contains('handoff') ? 0 : -10;
-      animateFeedback(item, {opacity:0, transform:'translate('+shift+'px, 8px)'},
-        {opacity:1, transform:'translate(0, 0)'}, 460, 0);
-      await wait(index === items.length - 1 ? 80 : 400);
-    }
+    exchange.querySelectorAll('.message, .handoff').forEach((item, index) => {
+      const horizontal = [-10, 10, 0][index];
+      animateFeedback(item, {opacity:0, transform:'translate('+horizontal+'px, 8px)'},
+        {opacity:1, transform:'translate(0, 0)'}, 460, index*320);
+    });
   }
   function syncMotionPreference() {
-    if (replay) replay.hidden = !motionOk();
-    if (!motionOk()) {
-      exchangeGen += 1;
-      clearTyping();
-      setBubblesVisible(true);
-      if (document.getAnimations) {
-        for (const animation of document.getAnimations()) {
-          if (animation.id === 'kaizen-feedback') animation.cancel();
-        }
+    if (replay) replay.hidden = !motionPreference?.matches || !supportsAnimation;
+    if (!motionPreference?.matches && document.getAnimations) {
+      for (const animation of document.getAnimations()) {
+        if (animation.id === 'kaizen-feedback') animation.cancel();
       }
     }
   }
-  if (exchange && motionOk()) setBubblesVisible(false);
   syncMotionPreference();
   motionPreference?.addEventListener?.('change', syncMotionPreference);
   replay?.addEventListener('click', playExchange);
@@ -189,8 +143,6 @@
       }
     }, {rootMargin:'0px 0px -16px 0px'});
     revealTargets.forEach(target => observer.observe(target));
-  } else if (exchange) {
-    playExchange();
   }
 
 
