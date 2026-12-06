@@ -3,6 +3,7 @@
 // so a stray public call can at most re-send an alert for a real lead once (notified_at stops repeats).
 const NOTIFY_EMAIL = Deno.env.get('NOTIFY_EMAIL') || 'hello@kaizenio.co.uk'
 const FROM = Deno.env.get('ALERT_FROM') || 'Kaizen website <onboarding@resend.dev>'
+const LOGO = 'https://www.kaizenio.co.uk/assets/kaizen-wordmark.png'
 const FORMS: Record<string, string> = { quote_count: 'Free estimate', lead_check: 'Lead leak check', fit_check: 'Package fit check' }
 
 const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
@@ -42,7 +43,7 @@ Deno.serve(async (req) => {
   ].filter(([, v]) => v)
   const details = Object.entries(lead.details || {}).filter(([, v]) => v !== '' && v != null).map(([k, v]) => [label(k), Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : v])
   const table = (r: unknown[][]) => '<table style="border-collapse:collapse;font:15px/1.5 Arial,sans-serif">' + r.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#41634c;font-weight:bold;vertical-align:top">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join('') + '</table>'
-  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#1d2b22"><h2 style="color:#06331A;margin:0 0 12px">New lead: ${esc(lead.name)}${lead.business ? ' from ' + esc(lead.business) : ''}</h2><p style="margin:0 0 16px">Reply fast: just hit reply to email them.</p>${table(rows)}${details.length ? '<h3 style="color:#06331A;margin:20px 0 8px">Their answers</h3>' + table(details) : ''}<p style="margin-top:20px;color:#6b7d70;font-size:13px">Saved in Supabase → kaizen-website → leads.</p></div>`
+  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#1d2b22"><img src="${LOGO}" width="190" height="68" alt="Kaizen Customer Acquisition" style="display:block;border:0;margin:0 0 20px"><h2 style="color:#06331A;margin:0 0 12px">New lead: ${esc(lead.name)}${lead.business ? ' from ' + esc(lead.business) : ''}</h2><p style="margin:0 0 16px">Reply fast: just hit reply to email them.</p>${table(rows)}${details.length ? '<h3 style="color:#06331A;margin:20px 0 8px">Their answers</h3>' + table(details) : ''}<p style="margin-top:20px;color:#6b7d70;font-size:13px">Saved in Supabase → kaizen-website → leads.</p></div>`
 
   const send = await fetch('https://api.resend.com/emails', {
     method: 'POST',
