@@ -22,7 +22,7 @@
   });
   // Count clicks on every "book a call" link, wherever it is on the site.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="calendly.com"], a[href*="leadconnectorhq.com/widget/bookings"]');
     if (a) window.kaizenTrack('book_call_clicked', { page: location.pathname, label: (a.textContent || '').trim().slice(0, 60) });
   }, true);
 })();
