@@ -32,6 +32,25 @@ Deno.serve(async (req) => {
   if (!lead) return new Response('not found', { status: 404 })
   if (lead.notified_at) return new Response('already sent')
 
+  // Forward to GoHighLevel (Website lead workflow). Never blocks the email alert.
+  const ghl = Deno.env.get('GHL_WEBHOOK_URL')
+  if (ghl) {
+    const [first, ...rest] = String(lead.name || '').trim().split(/\s+/)
+    const d = lead.details || {}
+    try {
+      const r = await fetch(ghl, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: first || '', last_name: rest.join(' '), email: lead.email || '', phone: lead.phone || '',
+          business: lead.business || '', form: FORMS[lead.source] || lead.source || '', recommended: lead.recommended || '',
+          trade: d.trade || d.business_type || '', old_quotes: d.old_quotes ?? d.quote_count ?? d.quotes ?? '',
+          crm: d.crm || '', page: lead.page || '', consent: lead.consent === true, lead_id: lead.id,
+        }),
+      })
+      if (!r.ok) console.log('ghl webhook error', r.status, await r.text())
+    } catch (e) { console.log('ghl webhook failed', String(e)) }
+  }
+
   const key = Deno.env.get('RESEND_API_KEY')
   if (!key) return new Response('RESEND_API_KEY not set', { status: 500 })
 
