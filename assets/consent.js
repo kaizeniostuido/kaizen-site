@@ -1,12 +1,33 @@
-/* Kaizen cookie consent: Google tags stay off until the visitor accepts. */
+/* Kaizen cookie consent: Google and Meta advertising tags stay off until the visitor accepts. */
 (function () {
   var KEY = 'kaizen-consent-v1';
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
 
+  // Meta Pixel (dataset "Kaizen IO Website"). Only loaded after the visitor accepts cookies.
+  var META_PIXEL_ID = '1706796467629012';
+  var metaLoaded = false;
+  function loadMeta() {
+    if (!metaLoaded) {
+      metaLoaded = true;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', META_PIXEL_ID);
+      window.fbq('track', 'PageView');
+      if (/\/thanks(\.html)?$/.test(location.pathname)) window.fbq('track', 'Lead');
+    } else {
+      window.fbq('consent', 'grant');
+    }
+  }
+  function stopMeta() { if (metaLoaded && window.fbq) window.fbq('consent', 'revoke'); }
+
   function apply(choice) {
     var g = choice === 'granted' ? 'granted' : 'denied';
+    if (g === 'granted') loadMeta(); else stopMeta();
     gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
     window.dataLayer.push({ event: 'kaizen_consent_update', kaizen_consent: g });
   }
@@ -22,7 +43,7 @@
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie choice');
     banner.innerHTML =
-      '<p class="consent-text"><strong>Can we use cookies?</strong> We’d like to use Google cookies to measure which of our ads bring people to this site. ' +
+      '<p class="consent-text"><strong>Can we use cookies?</strong> We’d like to use Google and Meta (Facebook and Instagram) cookies to measure which of our ads bring people to this site. ' +
       'They only switch on if you accept. <a href="cookies.html">Cookie details</a></p>' +
       '<div class="consent-actions">' +
       '<button type="button" class="button outlined" data-consent="denied">Reject</button>' +
@@ -38,9 +59,9 @@
     var el = document.querySelector('[data-consent-status]');
     if (!el) return;
     var c = read();
-    el.textContent = c === 'granted' ? 'You have accepted Google advertising cookies.'
-      : c === 'denied' ? 'You have rejected Google advertising cookies.'
-      : 'You have not made a choice yet, so Google advertising cookies are off.';
+    el.textContent = c === 'granted' ? 'You have accepted Google and Meta advertising cookies.'
+      : c === 'denied' ? 'You have rejected Google and Meta advertising cookies.'
+      : 'You have not made a choice yet, so Google and Meta advertising cookies are off.';
   }
 
   document.addEventListener('click', function (e) {
@@ -49,6 +70,6 @@
   });
 
   window.kaizenConsent = { open: open, choose: choose };
-  function init() { if (!read()) open(); updateStatus(); }
+  function init() { var c = read(); if (c === 'granted') loadMeta(); if (!c) open(); updateStatus(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
