@@ -5,6 +5,18 @@
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
 
+  // Google Ads tag (AW-18618563579). Runs under Google Consent Mode: no ad cookies unless the visitor accepts.
+  var ADS_ID = 'AW-18618563579', ADS_LEAD = ADS_ID + '/EDT_CMqu0cYdEPv3gq5F';
+  var isThanks = /\/thanks(\.html)?$/.test(location.pathname);
+  (function loadGoogleAds() {
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
+    document.head.appendChild(t);
+    gtag('config', ADS_ID);
+    if (isThanks) gtag('event', 'conversion', { send_to: ADS_LEAD });
+  })();
+
   // Meta Pixel (dataset "Kaizen IO Website"). Only loaded after the visitor accepts cookies.
   var META_PIXEL_ID = '1706796467629012';
   var metaLoaded = false;
@@ -18,7 +30,7 @@
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', META_PIXEL_ID);
       window.fbq('track', 'PageView');
-      if (/\/thanks(\.html)?$/.test(location.pathname)) window.fbq('track', 'Lead');
+      if (isThanks) window.fbq('track', 'Lead');
     } else {
       window.fbq('consent', 'grant');
     }
