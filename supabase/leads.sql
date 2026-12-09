@@ -2,7 +2,7 @@
 create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  source text not null check (source in ('fit_check','lead_check')),
+  source text not null check (source in ('fit_check','lead_check','quote_count','growth_assessment')),
   name text not null check (char_length(name) between 1 and 120),
   business text check (char_length(business) <= 160),
   email text not null check (char_length(email) <= 254 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),

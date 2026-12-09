@@ -4,7 +4,7 @@
 const NOTIFY_EMAIL = Deno.env.get('NOTIFY_EMAIL') || 'hello@kaizenio.co.uk'
 const FROM = Deno.env.get('ALERT_FROM') || 'Kaizen website <onboarding@resend.dev>'
 const LOGO = 'https://www.kaizenio.co.uk/assets/kaizen-wordmark.png'
-const FORMS: Record<string, string> = { quote_count: 'Free estimate', lead_check: 'Lead leak check', fit_check: 'Package fit check' }
+const FORMS: Record<string, string> = { quote_count: 'Free estimate', lead_check: 'Lead leak check', fit_check: 'Package fit check', growth_assessment: 'Growth assessment' }
 
 const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 const label = (k: string) => k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())
@@ -45,6 +45,10 @@ Deno.serve(async (req) => {
           business: lead.business || '', form: FORMS[lead.source] || lead.source || '', recommended: lead.recommended || '',
           trade: d.trade || d.business_type || '', old_quotes: d.old_quotes ?? d.quote_count ?? d.quotes ?? '',
           crm: d.crm || '', page: lead.page || '', consent: lead.consent === true, lead_id: lead.id,
+          website: d.website || '', score: d.score ?? '', band: d.band || '',
+          lead_generation: d.lead_generation ?? '', speed_to_lead: d.speed_to_lead ?? '', follow_up: d.follow_up ?? '',
+          sales_conversion: d.sales_conversion ?? '', automation: d.automation ?? '', weakest_areas: d.weakest_areas || '',
+          monthly_enquiries: d.monthly_enquiries || '', biggest_challenge: d.biggest_challenge || '',
         }),
       })
       if (!r.ok) console.log('ghl webhook error', r.status, await r.text())

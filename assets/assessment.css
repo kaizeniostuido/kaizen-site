@@ -1,0 +1,63 @@
+/* Home Improvement Business Growth Score (growth-assessment.html) */
+.as-hero{background:var(--forest);color:#fff;padding:clamp(3.2rem,6vw,6rem) 0}
+.as-hero .section-kicker{color:#b9dbba}.as-hero .section-kicker .rule{background:var(--lime)}
+.as-hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.as-hero h1{font-size:clamp(2.9rem,5.4vw,5.6rem);line-height:.98;color:#fff;margin:.2rem 0 1.2rem}
+.as-hero h1 em{color:var(--lime)}
+.as-lede{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.55;color:#e3eee2;max-width:38rem}
+.as-meta{font-size:.9rem;color:#c8dcc8}
+.as-scores{list-style:none;padding:0;margin:0;border-top:1px solid #3f6a4f}
+.as-scores li{padding:.85rem 0;border-bottom:1px solid #3f6a4f;display:grid;gap:.15rem}
+.as-scores strong{font-weight:650;color:var(--lime)}
+.as-scores span{font-size:.93rem;color:#d6e6d5}
+.as-section{padding:clamp(3rem,6vw,5.5rem) 0;background:var(--mist);scroll-margin-top:5rem}
+.as-narrow{max-width:46rem}
+.as-progress{display:grid;gap:.55rem;margin-bottom:1.6rem}
+.as-progress span{font-size:.82rem;font-weight:690;letter-spacing:.1em;text-transform:uppercase;color:#366345}
+.as-progress-track{height:.4rem;border-radius:1rem;background:#d5e3d4;overflow:hidden}
+.as-progress-track i{display:block;height:100%;width:0;background:var(--forest);border-radius:inherit;transition:width .3s}
+.as-fieldset{border:0;margin:0;padding:0;min-width:0}
+.as-fieldset legend{padding:0;margin-bottom:1.2rem;display:grid;gap:.4rem}
+.as-cat{font-size:.82rem;font-weight:690;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.as-q{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.1 var(--serif);letter-spacing:-.035em;color:var(--forest);outline:none}
+.as-options{display:grid;gap:.6rem}
+.as-choice{padding:.95rem 1rem;font-size:1rem;align-items:center}
+.as-choice:hover{border-color:#286e40}
+.as-choice input{margin-top:0}
+#as-back{margin-top:1.2rem}
+#as-details h2,#as-results h2{font-size:clamp(2.2rem,3.8vw,3.4rem);color:var(--forest)}
+.as-sub{color:var(--body);margin-top:.6rem}
+.as-form{margin-top:1.6rem;background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:clamp(1.2rem,3vw,2rem)}
+.as-result-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center}
+.as-dial{--score:0;width:9.5rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--forest) calc(var(--score)*1%),#d5e3d4 0)}
+.as-dial span{width:76%;aspect-ratio:1;border-radius:50%;background:var(--mist);display:grid;place-content:center;text-align:center}
+.as-dial strong{font:400 3.1rem/1 var(--serif);color:var(--forest);letter-spacing:-.04em}
+.as-dial small{font-size:.85rem;color:var(--muted)}
+.as-tag{display:inline-block;margin-top:.6rem;padding:.25rem .65rem;border-radius:1rem;font-size:.82rem;font-weight:650;background:#f6dcd4;color:#7a2e1c}
+.as-tag[data-level="0"]{background:var(--lime);color:#082d18}
+.as-tag[data-level="1"]{background:#d8f0c9;color:#1d5a2d}
+.as-tag[data-level="2"]{background:#fbedc7;color:#6b4c0a}
+.as-bars{list-style:none;padding:0;margin:2rem 0;display:grid;gap:.75rem}
+.as-bars li{display:grid;grid-template-columns:10rem 1fr 3.5rem;gap:1rem;align-items:center;font-size:.95rem}
+.as-bars li.weak span:first-child{font-weight:700;color:var(--forest)}
+.as-track{height:.6rem;background:#d5e3d4;border-radius:1rem;overflow:hidden}
+.as-track i{display:block;height:100%;background:#4a9156;border-radius:inherit}
+.as-bars li.weak .as-track i{background:#c4613f}
+.as-bars strong{text-align:right;color:var(--forest)}
+.as-recs{background:#fff;border-left:3px solid var(--forest);padding:clamp(1.2rem,3vw,1.8rem);margin-bottom:1.6rem}
+.as-recs h3{font:500 clamp(1.4rem,2.2vw,1.8rem)/1.2 var(--serif);color:var(--forest);letter-spacing:-.02em}
+.as-recs ol{margin:1rem 0 0;padding-left:1.3rem;display:grid;gap:.6rem;color:var(--ink)}
+.as-cta{background:var(--forest);color:#fff;border-radius:.4rem;padding:clamp(1.3rem,3vw,2.2rem);display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;margin-bottom:1rem}
+.as-cta h3{font:400 clamp(1.7rem,2.8vw,2.4rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--lime)}
+.as-cta p{color:#e0ebe0;margin-top:.6rem}
+.as-cta a:not(.button){color:#fff}
+.as-price{font-size:.93rem}
+@media(max-width:760px){
+  .as-hero-grid{grid-template-columns:1fr}
+  .as-result-head{grid-template-columns:1fr}
+  .as-dial{width:8rem}
+  .as-bars li{grid-template-columns:1fr 3rem}
+  .as-bars li .as-track{grid-column:1/-1;grid-row:2}
+  .as-cta{grid-template-columns:1fr}
+  .service-form .field-pair{grid-template-columns:1fr}
+}
