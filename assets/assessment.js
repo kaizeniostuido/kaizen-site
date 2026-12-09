@@ -158,7 +158,8 @@
         lead_generation: r.cat.leads, speed_to_lead: r.cat.speed, follow_up: r.cat.follow,
         sales_conversion: r.cat.sales, automation: r.cat.auto,
         weakest_areas: r.weakest.map((k) => CATS[k]).join(', '),
-        monthly_enquiries: r.volume, biggest_challenge: r.challenge
+        monthly_enquiries: r.volume, biggest_challenge: r.challenge,
+        rec_1: r.recs[0], rec_2: r.recs[1], rec_3: r.recs[2], band_summary: r.band[3]
       }
     };
     const res = window.KaizenLeads ? await window.KaizenLeads.save(lead) : { ok: false };

@@ -7,6 +7,7 @@ const LOGO = 'https://www.kaizenio.co.uk/assets/kaizen-wordmark.png'
 const FORMS: Record<string, string> = { quote_count: 'Free estimate', lead_check: 'Lead leak check', fit_check: 'Package fit check', growth_assessment: 'Growth assessment' }
 
 const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+const pct = (v: unknown) => (v == null || v === '' ? '' : Math.max(1, Math.round(Number(v) * 5)))
 const label = (k: string) => k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())
 
 function dbHeaders(): Record<string, string> {
@@ -49,6 +50,11 @@ Deno.serve(async (req) => {
           lead_generation: d.lead_generation ?? '', speed_to_lead: d.speed_to_lead ?? '', follow_up: d.follow_up ?? '',
           sales_conversion: d.sales_conversion ?? '', automation: d.automation ?? '', weakest_areas: d.weakest_areas || '',
           monthly_enquiries: d.monthly_enquiries || '', biggest_challenge: d.biggest_challenge || '',
+          rec_1: d.rec_1 || '', rec_2: d.rec_2 || '', rec_3: d.rec_3 || '', band_summary: d.band_summary || '',
+          // Percentages (0-100) so the GHL email can draw bars: categories are out of 20.
+          score_pct: d.score ?? '', lead_generation_pct: pct(d.lead_generation), speed_to_lead_pct: pct(d.speed_to_lead),
+          follow_up_pct: pct(d.follow_up), sales_conversion_pct: pct(d.sales_conversion), automation_pct: pct(d.automation),
+          score_rest_pct: d.score != null ? 100 - Number(d.score) : '',
         }),
       })
       if (!r.ok) console.log('ghl webhook error', r.status, await r.text())
