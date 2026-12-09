@@ -164,6 +164,7 @@
     const res = window.KaizenLeads ? await window.KaizenLeads.save(lead) : { ok: false };
     track(res.ok ? 'lead_submitted' : 'lead_save_failed', { source: 'growth_assessment', score: r.total, band: r.band[1] });
     track('assessment_completed', { score: r.total, band: r.band[1], trade: v('trade'), volume: r.volume, challenge: r.challenge });
+    if (res.ok && window.kaizenConversion) window.kaizenConversion();
     const parts = name.split(/\s+/);
     showResults(r, { name, last: parts.slice(1).join(' '), email, phone: v('phone') });
     if (!res.ok) document.getElementById('as-save-note').hidden = false;

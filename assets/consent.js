@@ -82,6 +82,12 @@
   });
 
   window.kaizenConsent = { open: open, choose: choose };
+  // Lead conversion for pages that capture a lead without going to thanks.html (e.g. the growth assessment).
+  // Google runs under Consent Mode; Meta only fires if the visitor accepted and the pixel is loaded.
+  window.kaizenConversion = function () {
+    gtag('event', 'conversion', { send_to: ADS_LEAD });
+    if (metaLoaded && window.fbq) window.fbq('track', 'Lead');
+  };
   function init() { var c = read(); if (c === 'granted') loadMeta(); if (!c) open(); updateStatus(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -61,3 +61,10 @@
   .as-cta{grid-template-columns:1fr}
   .service-form .field-pair{grid-template-columns:1fr}
 }
+/* Landing-page mode: no navigation, one call to action */
+.lp-header .header-inner{justify-content:center}
+.lp-header .brand img{width:9.5rem}
+.lp-footer{background:var(--forest);color:#cfe0cf;font-size:.85rem;padding:1.6rem 0;border-top:.25rem solid var(--lime)}
+.lp-footer p+p{margin-top:.5rem}
+.lp-footer a{color:#fff}
+.landing .as-hero{padding-top:clamp(2.4rem,5vw,4.5rem)}
