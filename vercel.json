@@ -32,6 +32,15 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/assets/social/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ],
   "redirects": [
