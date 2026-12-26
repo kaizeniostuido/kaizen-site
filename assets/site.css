@@ -571,4 +571,4 @@
 .consent-banner .consent-actions .button{background:var(--forest);color:#fff;border:2px solid var(--forest);border-radius:999px;font-weight:600;cursor:pointer}
 .consent-banner .consent-actions .button:hover{background:var(--deep);border-color:var(--deep)}
 
-.kf-email + .kf-email { margin-left:1.25rem; }
+.kf-email + .kf-email { display:table; margin-top:.6rem; }
